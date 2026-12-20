@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3740" height="2230" viewBox="0 0 3740 2230">
+<title>C2: микросервисы, запись по ДМС, HLT-06</title>
+<desc>Основной сервис управляет заявкой. Сервисы клиник и страховых взаимодействуют с партнёрами. У каждого сервиса своя база; задания и результаты передаются через брокер, быстрые операции и доступ к документам — через API.</desc>
+<rect width="3740" height="2230" fill="white"/>
+<text x="60.000" y="80.000" font-family="Arial, sans-serif" font-size="48" font-weight="700" fill="black">C2. Микросервисы</text>
+<text x="60.000" y="132.500" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="black">HLT-06 · Запись по ДМС · Несколько клиник и страховых · Вариант 2</text>
+<polyline points="490,190 3110,190 3110,1880 490,1880 490,190" fill="none" stroke="black" stroke-width="2.2" stroke-dasharray="12 10"/>
+<text x="530.000" y="238.000" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="black">МЕДИЦИНСКОЕ ПРИЛОЖЕНИЕ — ГРАНИЦА СИСТЕМЫ</text>
+<polyline points="40,690 300,690 300,850 40,850 40,690" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="99.250" y="749.500" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="black">Пациент</text>
+<text x="90.250" y="807.500" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">Пользователь</text>
+<polyline points="40,960 300,960 300,1140 40,1140 40,960" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="87.000" y="1011.500" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="black">Поддержка</text>
+<text x="77.750" y="1045.000" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="black">приложения</text>
+<text x="110.250" y="1103.000" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">Сотрудник</text>
+<polyline points="40,260 310,260 310,460 40,460 40,260" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="121.750" y="306.500" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="black">Сервис</text>
+<text x="77.250" y="343.700" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="black">уведомлений</text>
+<text x="79.000" y="394.500" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">Внешняя система</text>
+<text x="62.250" y="424.900" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">SMS / push пациенту</text>
+<polyline points="520,650 900,650 900,1140 520,1140 520,650" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="572.750" y="698.500" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="black">КЛИЕНТСКИЙ КОНТЕЙНЕР</text>
+<text x="582.250" y="753.500" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="black">Веб-интерфейс</text>
+<text x="621.750" y="818.500" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="black">Для пациента</text>
+<text x="551.000" y="861.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Выбор приёма, документы,</text>
+<text x="581.250" y="889.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">согласия и ход заявки</text>
+<polyline points="550,937 870,937" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="610.000" y="983.500" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="black">Для поддержки</text>
+<text x="569.000" y="1028.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Этапы заявки и ошибки;</text>
+<text x="607.000" y="1056.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">доступ по правам</text>
+<polyline points="1200,590 1750,590 1750,1250 1200,1250 1200,590" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="1398.000" y="637.000" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">СЕРВИС · API</text>
+<text x="1313.000" y="699.000" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="black">Основной сервис</text>
+<text x="1322.250" y="753.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Управляет всей заявкой</text>
+<polyline points="1230,790 1720,790" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="1230.000" y="847.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">• Действия пациента и поддержки</text>
+<text x="1230.000" y="903.500" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">• Права, согласия и документы</text>
+<text x="1230.000" y="961.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">• Состояния записи и оплаты</text>
+<text x="1230.000" y="1018.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">• Порядок обработки заявки</text>
+<text x="1230.000" y="1074.500" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">• Уведомления и журнал</text>
+<polyline points="1230,1120 1720,1120" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="1366.250" y="1173.500" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Владелец заявки</text>
+<text x="1315.750" y="1204.100" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">и хранилища документов</text>
+<polyline points="2010,760 2320,760 2320,1160 2010,1160 2010,760" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2049.500" y="809.500" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="black">БРОКЕР СООБЩЕНИЙ</text>
+<text x="2089.250" y="870.500" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="black">Очереди</text>
+<text x="2040.000" y="927.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Задания партнёрам</text>
+<text x="2081.000" y="957.100" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">и результаты</text>
+<polyline points="2040,1000 2290,1000" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="2054.000" y="1056.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Хранит сообщения</text>
+<text x="2086.500" y="1089.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">до обработки</text>
+<polyline points="2610,400 3070,400 3070,770 2610,770 2610,400" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2763.000" y="445.000" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">СЕРВИС · API</text>
+<text x="2713.250" y="506.000" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="black">Сервис клиник</text>
+<text x="2657.000" y="569.500" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Расписание, резерв и запись</text>
+<text x="2725.500" y="604.600" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Перенос и отмена</text>
+<text x="2679.000" y="640.200" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Форматы каждой клиники</text>
+<text x="2723.250" y="674.800" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Повторы и журнал</text>
+<polyline points="2610,1190 3070,1190 3070,1560 2610,1560 2610,1190" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2763.000" y="1235.000" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">СЕРВИС · API</text>
+<text x="2685.250" y="1295.500" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="black">Сервис страховых</text>
+<text x="2657.250" y="1359.500" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Проверка полиса и покрытия</text>
+<text x="2667.250" y="1395.100" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Согласование и документы</text>
+<text x="2664.500" y="1430.200" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Форматы каждой страховой</text>
+<text x="2723.250" y="1464.800" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Повторы и журнал</text>
+<polyline points="1200,1510 1750,1510 1750,1740 1200,1740 1200,1510" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="1305.500" y="1561.500" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="black">БД основного сервиса</text>
+<text x="1319.250" y="1615.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Заявки, права, согласия;</text>
+<text x="1299.250" y="1645.100" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">состояния записи и оплаты;</text>
+<text x="1288.500" y="1680.200" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">журнал и исходящие задания</text>
+<polyline points="520,1510 1000,1510 1000,1740 520,1740 520,1510" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="587.750" y="1561.000" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="black">Хранилище документов</text>
+<text x="614.500" y="1613.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Медицинские документы</text>
+<text x="625.250" y="1646.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">и гарантийные письма.</text>
+<text x="577.000" y="1678.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Доступ через основной сервис.</text>
+<polyline points="2610,890 3070,890 3070,1060 2610,1060 2610,890" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2701.750" y="935.000" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="black">БД сервиса клиник</text>
+<text x="2665.750" y="979.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Записи у партнёров, задания,</text>
+<text x="2670.500" y="1012.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">результаты, ключи операций</text>
+<text x="2786.750" y="1039.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">и журнал</text>
+<polyline points="2610,1680 3070,1680 3070,1850 2610,1850 2610,1680" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2680.250" y="1724.000" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="black">БД сервиса страховых</text>
+<text x="2651.250" y="1769.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Запросы к страховым, решения,</text>
+<text x="2696.500" y="1802.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">ключи операций, ссылки</text>
+<text x="2702.500" y="1829.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">на документы и журнал</text>
+<polyline points="3410,430 3700,430 3700,720 3410,720 3410,430" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="3478.000" y="487.000" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="black">Системы</text>
+<text x="3495.750" y="524.200" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="black">клиник</text>
+<text x="3444.250" y="588.500" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">Внешние системы</text>
+<text x="3479.250" y="622.300" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">Расписание,</text>
+<text x="3448.250" y="651.600" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">резервы и записи</text>
+<polyline points="3410,1220 3700,1220 3700,1510 3410,1510 3410,1220" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="3480.000" y="1276.500" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="black">Системы</text>
+<text x="3465.750" y="1312.900" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="black">страховых</text>
+<text x="3448.500" y="1378.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Внешние системы</text>
+<text x="3447.250" y="1410.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Полисы, решения,</text>
+<text x="3434.250" y="1443.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">гарантийные письма</text>
+<polyline points="300,785 520,785" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="520,785 508.0,790.0 508.0,780.0" fill="black"/>
+<polygon points="300,785 312.0,780.0 312.0,790.0" fill="black"/>
+<text x="336.250" y="717.000" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">Ручной ввод /</text>
+<text x="358.750" y="742.400" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">просмотр</text>
+<polyline points="300,1050 520,1050" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="520,1050 508.0,1055.0 508.0,1045.0" fill="black"/>
+<polygon points="300,1050 312.0,1045.0 312.0,1055.0" fill="black"/>
+<text x="336.250" y="982.000" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">Ручной ввод /</text>
+<text x="358.750" y="1007.400" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="black">просмотр</text>
+<polyline points="900,910 1200,910" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="1200,910 1188.0,915.0 1188.0,905.0" fill="black"/>
+<polygon points="900,910 912.0,905.0 912.0,915.0" fill="black"/>
+<text x="941.000" y="796.000" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">HTTPS · синхронно</text>
+<text x="922.750" y="827.200" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">Действия, документы /</text>
+<text x="951.750" y="853.900" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">состояние заявки</text>
+<polyline points="1750,930 2010,930" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="2010,930 1998.0,935.0 1998.0,925.0" fill="black"/>
+<polygon points="1750,930 1762.0,925.0 1762.0,935.0" fill="black"/>
+<text x="1768.000" y="806.000" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">AMQP · асинхронно</text>
+<text x="1817.000" y="837.200" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">Задания →</text>
+<text x="1798.750" y="867.900" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">← Результаты</text>
+<polyline points="2320,820 2460,820 2460,650 2610,650" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="2610,650 2598.0,655.0 2598.0,645.0" fill="black"/>
+<polygon points="2320,820 2332.0,815.0 2332.0,825.0" fill="black"/>
+<text x="2413.000" y="474.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">AMQP</text>
+<text x="2381.500" y="502.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">асинхронно</text>
+<text x="2384.500" y="539.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Задания →</text>
+<text x="2365.500" y="571.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">← Результаты</text>
+<polyline points="2320,1080 2440,1080 2440,1300 2610,1300" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="2610,1300 2598.0,1305.0 2598.0,1295.0" fill="black"/>
+<polygon points="2320,1080 2332.0,1075.0 2332.0,1085.0" fill="black"/>
+<text x="2188.000" y="1213.000" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">AMQP · асинхронно</text>
+<text x="2237.000" y="1244.200" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">Задания →</text>
+<text x="2218.750" y="1274.900" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">← Результаты</text>
+<polyline points="1500,590 1500,340 2840,340 2840,400" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="2840,400 2835.0,388.0 2845.0,388.0" fill="black"/>
+<polygon points="1500,590 1495.0,578.0 1505.0,578.0" fill="black"/>
+<text x="2077.750" y="239.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">HTTPS · синхронно</text>
+<text x="1986.250" y="274.100" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Основной → клиники: расписание</text>
+<text x="1940.250" y="309.200" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Клиники → основной: права и документы</text>
+<polyline points="2610,1420 2530,1420 2530,1350 1730,1350 1730,1250" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="1730,1250 1735.0,1262.0 1725.0,1262.0" fill="black"/>
+<polygon points="2610,1420 2598.0,1425.0 2598.0,1415.0" fill="black"/>
+<text x="2027.750" y="1412.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">HTTPS · синхронно</text>
+<text x="1996.500" y="1447.100" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Страховые → основной:</text>
+<text x="1962.750" y="1481.700" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">права, документы / результат</text>
+<polyline points="1420,1250 1420,1510" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="1420,1510 1415.0,1498.0 1425.0,1498.0" fill="black"/>
+<polygon points="1420,1250 1425.0,1262.0 1415.0,1262.0" fill="black"/>
+<text x="1539.000" y="1411.000" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">SQL</text>
+<text x="1501.250" y="1439.800" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">синхронно</text>
+<polyline points="1270,1250 1270,1400 760,1400 760,1510" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="760,1510 755.0,1498.0 765.0,1498.0" fill="black"/>
+<polygon points="1270,1250 1275.0,1262.0 1265.0,1262.0" fill="black"/>
+<text x="896.250" y="1310.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">HTTPS · синхронно</text>
+<text x="901.500" y="1343.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Файлы / результат</text>
+<polyline points="2840,770 2840,890" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="2840,890 2835.0,878.0 2845.0,878.0" fill="black"/>
+<polygon points="2840,770 2845.0,782.0 2835.0,782.0" fill="black"/>
+<text x="2966.000" y="820.000" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">SQL</text>
+<text x="2930.750" y="846.700" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">синхронно</text>
+<polyline points="2840,1560 2840,1680" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="2840,1680 2835.0,1668.0 2845.0,1668.0" fill="black"/>
+<polygon points="2840,1560 2845.0,1572.0 2835.0,1572.0" fill="black"/>
+<text x="2966.000" y="1610.000" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">SQL</text>
+<text x="2930.750" y="1636.700" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="black">синхронно</text>
+<polyline points="3070,580 3410,580" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="3410,580 3398.0,585.0 3398.0,575.0" fill="black"/>
+<polygon points="3070,580 3082.0,575.0 3082.0,585.0" fill="black"/>
+<text x="3146.250" y="460.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">HTTPS · синхронно</text>
+<text x="3139.500" y="492.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Расписание, резерв,</text>
+<text x="3152.000" y="525.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">запись / результат</text>
+<polyline points="3070,1290 3410,1290" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="3410,1290 3398.0,1295.0 3398.0,1285.0" fill="black"/>
+<polygon points="3070,1290 3082.0,1285.0 3082.0,1295.0" fill="black"/>
+<text x="3146.250" y="1163.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">HTTPS · синхронно</text>
+<text x="3146.250" y="1195.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Полис, документы /</text>
+<text x="3169.000" y="1223.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">подтверждение</text>
+<text x="3148.250" y="1256.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">получения запроса</text>
+<polyline points="3410,1460 3070,1460" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="3070,1460 3082.0,1455.0 3082.0,1465.0" fill="black"/>
+<text x="3139.250" y="1523.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">HTTPS · асинхронно</text>
+<text x="3150.750" y="1555.500" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">Решение и письмо</text>
+<text x="3206.250" y="1588.000" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="black">(callback)</text>
+<polyline points="1200,620 1080,620 1080,410 310,410" fill="none" stroke="black" stroke-width="2.2"/>
+<polygon points="310,410 322.0,405.0 322.0,415.0" fill="black"/>
+<polygon points="1200,620 1188.0,625.0 1188.0,615.0" fill="black"/>
+<text x="582.000" y="482.000" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">HTTPS · синхронно</text>
+<text x="505.000" y="515.800" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">Сообщение / приём на отправку</text>
+<text x="528.500" y="549.100" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">Доставка пациенту — позже</text>
+<polyline points="60,1940 3680,1940" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="530.000" y="1804.000" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">Сервисы обновляются и масштабируются независимо. Каждый проверяет вызывающего и права.</text>
+<text x="530.000" y="1847.000" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="black">Перед передачей документов проверяем актуальное согласие. При сбое уведомлений статус доступен в приложении.</text>
+<text x="60.000" y="1993.500" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="black">ПРАВИЛА РАБОТЫ И СБОЕВ</text>
+<text x="60.000" y="2045.500" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="black">У каждого сервиса своя БД. Задания и результаты сохраняем вместе с изменением данных; при сбое связи отправляем после восстановления.</text>
+<text x="60.000" y="2094.500" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="black">Повторы распознаём по ключу операции. Неясный результат уточняем у партнёра; если не удалось — передаём сотруднику без повторной записи.</text>
+<text x="60.000" y="2143.500" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="black">Основной сервис сверяет запись, срок резерва и решение страховой. При задержке показывает ожидание; платный приём — только по выбору пациента.</text>
+<text x="60.000" y="2192.000" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="black">Допущение: у партнёров есть API; без callback запрашиваем решение сами. Через брокер передаём задания и ID; файлы — через API с проверкой доступа.</text>
+</svg>

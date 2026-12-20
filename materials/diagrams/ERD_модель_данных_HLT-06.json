@@ -1,0 +1,563 @@
+{
+  "entities": {
+    "patient": {
+      "title": "Пациент",
+      "owner": "main",
+      "x": 90,
+      "y": 300,
+      "width": 600,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "",
+          "full_name",
+          "VARCHAR(150)"
+        ],
+        [
+          "",
+          "birth_date",
+          "DATE"
+        ],
+        [
+          "",
+          "phone",
+          "VARCHAR(32)"
+        ]
+      ],
+      "height": 240,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "policy": {
+      "title": "Полис ДМС",
+      "owner": "main",
+      "x": 90,
+      "y": 800,
+      "width": 600,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "FK",
+          "patient_id",
+          "UUID"
+        ],
+        [
+          "REF",
+          "insurer_ref",
+          "UUID"
+        ],
+        [
+          "",
+          "number",
+          "VARCHAR(80)"
+        ],
+        [
+          "",
+          "valid_from",
+          "DATE"
+        ],
+        [
+          "",
+          "valid_to",
+          "DATE"
+        ],
+        [
+          "",
+          "verified_at",
+          "TIMESTAMPTZ?"
+        ]
+      ],
+      "height": 342,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "request": {
+      "title": "Заявка",
+      "owner": "main",
+      "x": 870,
+      "y": 700,
+      "width": 630,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "FK",
+          "policy_id",
+          "UUID"
+        ],
+        [
+          "REF",
+          "clinic_ref",
+          "UUID"
+        ],
+        [
+          "",
+          "slot_ref",
+          "VARCHAR(100)"
+        ],
+        [
+          "",
+          "service_ref",
+          "VARCHAR(80)"
+        ],
+        [
+          "",
+          "visit_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "REF,UQ",
+          "active_booking_ref",
+          "UUID?"
+        ],
+        [
+          "",
+          "booking_status",
+          "VARCHAR(24)"
+        ],
+        [
+          "",
+          "coverage_status",
+          "VARCHAR(24)"
+        ],
+        [
+          "UQ",
+          "request_key",
+          "UUID"
+        ],
+        [
+          "",
+          "created_at",
+          "TIMESTAMPTZ"
+        ]
+      ],
+      "height": 478,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "document": {
+      "title": "Документ",
+      "owner": "main",
+      "x": 90,
+      "y": 1530,
+      "width": 600,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "FK",
+          "patient_id",
+          "UUID"
+        ],
+        [
+          "",
+          "kind",
+          "VARCHAR(32)"
+        ],
+        [
+          "",
+          "storage_key",
+          "VARCHAR(255)"
+        ],
+        [
+          "",
+          "uploaded_at",
+          "TIMESTAMPTZ"
+        ]
+      ],
+      "height": 274,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "consent": {
+      "title": "Согласие",
+      "owner": "main",
+      "x": 870,
+      "y": 1530,
+      "width": 630,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "FK",
+          "request_id",
+          "UUID"
+        ],
+        [
+          "",
+          "recipient",
+          "VARCHAR(10)"
+        ],
+        [
+          "",
+          "purpose",
+          "VARCHAR(100)"
+        ],
+        [
+          "",
+          "given_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "",
+          "revoked_at",
+          "TIMESTAMPTZ?"
+        ]
+      ],
+      "height": 308,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "request_document": {
+      "title": "Документы заявки",
+      "owner": "main",
+      "x": 870,
+      "y": 2000,
+      "width": 630,
+      "fields": [
+        [
+          "PK,FK",
+          "request_id",
+          "UUID"
+        ],
+        [
+          "PK,FK",
+          "document_id",
+          "UUID"
+        ]
+      ],
+      "height": 172,
+      "primary_key": [
+        "request_id",
+        "document_id"
+      ]
+    },
+    "clinic": {
+      "title": "Клиника",
+      "owner": "clinic",
+      "x": 1850,
+      "y": 300,
+      "width": 690,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "",
+          "name",
+          "VARCHAR(150)"
+        ],
+        [
+          "",
+          "address",
+          "VARCHAR(255)"
+        ]
+      ],
+      "height": 206,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "booking": {
+      "title": "Бронь / запись",
+      "owner": "clinic",
+      "x": 1850,
+      "y": 680,
+      "width": 690,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "REF",
+          "request_ref",
+          "UUID"
+        ],
+        [
+          "FK",
+          "clinic_id",
+          "UUID"
+        ],
+        [
+          "",
+          "slot_ref",
+          "VARCHAR(100)"
+        ],
+        [
+          "",
+          "service_ref",
+          "VARCHAR(80)"
+        ],
+        [
+          "",
+          "visit_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "",
+          "expires_at",
+          "TIMESTAMPTZ?"
+        ],
+        [
+          "",
+          "external_reserve_id",
+          "VARCHAR(100)?"
+        ],
+        [
+          "",
+          "external_visit_id",
+          "VARCHAR(100)?"
+        ],
+        [
+          "",
+          "status",
+          "VARCHAR(24)"
+        ],
+        [
+          "UQ",
+          "reservation_key",
+          "UUID"
+        ]
+      ],
+      "height": 478,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "insurer": {
+      "title": "Страховая",
+      "owner": "insurance",
+      "x": 1850,
+      "y": 1360,
+      "width": 690,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "",
+          "name",
+          "VARCHAR(150)"
+        ],
+        [
+          "UQ",
+          "code",
+          "VARCHAR(32)"
+        ]
+      ],
+      "height": 206,
+      "primary_key": [
+        "id"
+      ]
+    },
+    "approval": {
+      "title": "Согласование оплаты",
+      "owner": "insurance",
+      "x": 1850,
+      "y": 1740,
+      "width": 690,
+      "fields": [
+        [
+          "PK",
+          "id",
+          "UUID"
+        ],
+        [
+          "REF,UQ",
+          "booking_ref",
+          "UUID"
+        ],
+        [
+          "FK",
+          "insurer_id",
+          "UUID"
+        ],
+        [
+          "",
+          "status",
+          "VARCHAR(24)"
+        ],
+        [
+          "",
+          "conditions",
+          "TEXT?"
+        ],
+        [
+          "",
+          "valid_until",
+          "TIMESTAMPTZ?"
+        ],
+        [
+          "",
+          "external_request_id",
+          "VARCHAR(100)?"
+        ],
+        [
+          "UQ",
+          "operation_key",
+          "UUID"
+        ],
+        [
+          "",
+          "created_at",
+          "TIMESTAMPTZ"
+        ]
+      ],
+      "height": 410,
+      "primary_key": [
+        "id"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "parent": "patient",
+      "child": "policy",
+      "column": "patient_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "policy",
+      "child": "request",
+      "column": "policy_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "patient",
+      "child": "document",
+      "column": "patient_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "request",
+      "child": "request_document",
+      "column": "request_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "document",
+      "child": "request_document",
+      "column": "document_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "request",
+      "child": "consent",
+      "column": "request_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "clinic",
+      "child": "booking",
+      "column": "clinic_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "insurer",
+      "child": "approval",
+      "column": "insurer_id",
+      "kind": "FK",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "clinic",
+      "child": "request",
+      "column": "clinic_ref",
+      "kind": "REF",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "request",
+      "child": "booking",
+      "column": "request_ref",
+      "kind": "REF",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    },
+    {
+      "parent": "booking",
+      "child": "request",
+      "column": "active_booking_ref",
+      "kind": "REF",
+      "parent_cardinality": "0..1",
+      "child_cardinality": "0..1",
+      "drawn": false
+    },
+    {
+      "parent": "booking",
+      "child": "approval",
+      "column": "booking_ref",
+      "kind": "REF",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..1",
+      "drawn": true
+    },
+    {
+      "parent": "insurer",
+      "child": "policy",
+      "column": "insurer_ref",
+      "kind": "REF",
+      "parent_cardinality": "1",
+      "child_cardinality": "0..N",
+      "drawn": true
+    }
+  ],
+  "booking_rules": [
+    "У заявки — 0..N броней, из них текущая — 0..1. Каждая бронь принадлежит ровно одной заявке.",
+    "active_booking_ref — ID текущей брони этой заявки; если текущей брони нет, поле пустое."
+  ]
+}

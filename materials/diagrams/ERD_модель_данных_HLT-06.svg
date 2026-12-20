@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2740" height="2800" viewBox="0 0 2740 2800">
+<title>ERD HLT-06: запись по ДМС</title>
+<desc>10 сущностей в трёх базах данных; связь заявок и документов многие ко многим через request_document. Заявка 1 — 0..N броней, не более одной текущей. Сплошные связи FK, пунктирные ссылки REF между сервисами.</desc>
+<rect width="2740" height="2800" fill="white"/>
+<polyline points="50,190 1530,190 1530,2210 50,2210 50,190" fill="none" stroke="black" stroke-width="1.4" stroke-dasharray="11 8"/>
+<polyline points="1810,190 2620,190 2620,1220 1810,1220 1810,190" fill="none" stroke="black" stroke-width="1.4" stroke-dasharray="11 8"/>
+<polyline points="1810,1280 2620,1280 2620,2210 1810,2210 1810,1280" fill="none" stroke="black" stroke-width="1.4" stroke-dasharray="11 8"/>
+<polyline points="390,540 390,800" fill="none" stroke="black" stroke-width="2.2"/>
+<polyline points="690,930 870,930" fill="none" stroke="black" stroke-width="2.2"/>
+<circle cx="740" cy="930" r="8" fill="white"/>
+<polyline points="690,420 740,420 740,1450 390,1450 390,1530" fill="none" stroke="black" stroke-width="2.2"/>
+<polyline points="870,1080 780,1080 780,2080 870,2080" fill="none" stroke="black" stroke-width="2.2"/>
+<polyline points="690,1700 740,1700 740,2120 870,2120" fill="none" stroke="black" stroke-width="2.2"/>
+<polyline points="1185,1178 1185,1530" fill="none" stroke="black" stroke-width="2.2"/>
+<polyline points="2195,506 2195,680" fill="none" stroke="black" stroke-width="2.2"/>
+<polyline points="2195,1566 2195,1740" fill="none" stroke="black" stroke-width="2.2"/>
+<polyline points="1850,400 1700,400 1700,760 1500,760" fill="none" stroke="black" stroke-width="2.2" stroke-dasharray="11 8"/>
+<polyline points="1500,940 1850,940" fill="none" stroke="black" stroke-width="2.2" stroke-dasharray="11 8"/>
+<polyline points="2540,950 2670,950 2670,1950 2540,1950" fill="none" stroke="black" stroke-width="2.2" stroke-dasharray="11 8"/>
+<circle cx="740" cy="1260" r="8" fill="white"/>
+<circle cx="780" cy="1260" r="8" fill="white"/>
+<circle cx="1185" cy="1260" r="8" fill="white"/>
+<polyline points="1850,1450 1760,1450 1760,1260 35,1260 35,970 90,970" fill="none" stroke="black" stroke-width="2.2" stroke-dasharray="11 8"/>
+<rect x="90" y="300" width="600" height="240" fill="white"/>
+<polyline points="90,300 690,300 690,540 90,540 90,300" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="326.00" y="340.50" font-family="Arial, sans-serif" font-size="31" font-weight="700">Пациент</text>
+<text x="357.50" y="374.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">patient</text>
+<polyline points="90,388 690,388" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="106.00" y="414.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="190.00" y="418.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="620.00" y="418.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="106.00" y="451.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="452.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">full_name</text>
+<text x="515.50" y="452.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(150)</text>
+<text x="106.00" y="485.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="486.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">birth_date</text>
+<text x="615.50" y="486.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">DATE</text>
+<text x="106.00" y="519.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="520.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">phone</text>
+<text x="527.50" y="520.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(32)</text>
+<rect x="90" y="800" width="600" height="342" fill="white"/>
+<polyline points="90,800 690,800 690,1142 90,1142 90,800" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="302.00" y="841.00" font-family="Arial, sans-serif" font-size="31" font-weight="700">Полис ДМС</text>
+<text x="362.00" y="874.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">policy</text>
+<polyline points="90,888 690,888" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="106.00" y="914.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="190.00" y="918.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="620.00" y="918.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="106.00" y="948.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">FK</text>
+<text x="190.00" y="952.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">patient_id</text>
+<text x="620.00" y="952.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="106.00" y="982.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">REF</text>
+<text x="190.00" y="986.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">insurer_ref</text>
+<text x="620.00" y="986.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="106.00" y="1019.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="1020.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">number</text>
+<text x="527.50" y="1020.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(80)</text>
+<text x="106.00" y="1053.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="1054.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">valid_from</text>
+<text x="615.50" y="1054.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">DATE</text>
+<text x="106.00" y="1087.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="1088.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">valid_to</text>
+<text x="615.50" y="1088.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">DATE</text>
+<text x="106.00" y="1121.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="1122.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">verified_at</text>
+<text x="507.00" y="1122.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ?</text>
+<rect x="870" y="700" width="630" height="478" fill="white"/>
+<polyline points="870,700 1500,700 1500,1178 870,1178 870,700" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="1132.00" y="741.00" font-family="Arial, sans-serif" font-size="31" font-weight="700">Заявка</text>
+<text x="1148.75" y="773.50" font-family="Arial, sans-serif" font-size="22" font-weight="400">request</text>
+<polyline points="870,788 1500,788" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="886.00" y="814.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="970.00" y="818.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="1430.00" y="818.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="886.00" y="848.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">FK</text>
+<text x="970.00" y="852.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">policy_id</text>
+<text x="1430.00" y="852.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="886.00" y="882.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">REF</text>
+<text x="970.00" y="886.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">clinic_ref</text>
+<text x="1430.00" y="886.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="886.00" y="919.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="920.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">slot_ref</text>
+<text x="1325.50" y="920.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(100)</text>
+<text x="886.00" y="953.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="954.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">service_ref</text>
+<text x="1337.50" y="954.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(80)</text>
+<text x="886.00" y="987.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="988.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">visit_at</text>
+<text x="1329.00" y="988.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ</text>
+<text x="886.00" y="1018.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">REF,UQ</text>
+<text x="970.00" y="1022.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">active_booking_ref</text>
+<text x="1418.00" y="1022.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID?</text>
+<text x="886.00" y="1055.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="1056.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">booking_status</text>
+<text x="1337.50" y="1056.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(24)</text>
+<text x="886.00" y="1089.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="1090.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">coverage_status</text>
+<text x="1337.50" y="1090.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(24)</text>
+<text x="886.00" y="1120.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">UQ</text>
+<text x="970.00" y="1124.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">request_key</text>
+<text x="1430.00" y="1124.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="886.00" y="1157.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="1158.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">created_at</text>
+<text x="1329.00" y="1158.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ</text>
+<rect x="90" y="1530" width="600" height="274" fill="white"/>
+<polyline points="90,1530 690,1530 690,1804 90,1804 90,1530" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="316.25" y="1570.50" font-family="Arial, sans-serif" font-size="31" font-weight="700">Документ</text>
+<text x="342.25" y="1604.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">document</text>
+<polyline points="90,1618 690,1618" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="106.00" y="1644.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="190.00" y="1648.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="620.00" y="1648.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="106.00" y="1678.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">FK</text>
+<text x="190.00" y="1682.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">patient_id</text>
+<text x="620.00" y="1682.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="106.00" y="1715.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="1716.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">kind</text>
+<text x="527.50" y="1716.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(32)</text>
+<text x="106.00" y="1749.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="1750.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">storage_key</text>
+<text x="515.50" y="1750.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(255)</text>
+<text x="106.00" y="1783.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="190.00" y="1784.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">uploaded_at</text>
+<text x="519.00" y="1784.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ</text>
+<rect x="870" y="1530" width="630" height="308" fill="white"/>
+<polyline points="870,1530 1500,1530 1500,1838 870,1838 870,1530" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="1113.00" y="1571.00" font-family="Arial, sans-serif" font-size="31" font-weight="700">Согласие</text>
+<text x="1147.00" y="1603.50" font-family="Arial, sans-serif" font-size="22" font-weight="400">consent</text>
+<polyline points="870,1618 1500,1618" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="886.00" y="1644.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="970.00" y="1648.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="1430.00" y="1648.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="886.00" y="1678.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">FK</text>
+<text x="970.00" y="1682.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">request_id</text>
+<text x="1430.00" y="1682.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="886.00" y="1715.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="1716.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">recipient</text>
+<text x="1337.50" y="1716.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(10)</text>
+<text x="886.00" y="1749.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="1746.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">purpose</text>
+<text x="1325.50" y="1750.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(100)</text>
+<text x="886.00" y="1783.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="1784.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">given_at</text>
+<text x="1329.00" y="1784.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ</text>
+<text x="886.00" y="1817.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="970.00" y="1818.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">revoked_at</text>
+<text x="1317.00" y="1818.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ?</text>
+<rect x="870" y="2000" width="630" height="172" fill="white"/>
+<polyline points="870,2000 1500,2000 1500,2172 870,2172 870,2000" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="1041.75" y="2040.50" font-family="Arial, sans-serif" font-size="31" font-weight="700">Документы заявки</text>
+<text x="1095.00" y="2074.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">request_document</text>
+<polyline points="870,2088 1500,2088" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="886.00" y="2114.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK,FK</text>
+<text x="970.00" y="2118.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">request_id</text>
+<text x="1430.00" y="2118.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="886.00" y="2148.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK,FK</text>
+<text x="970.00" y="2152.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">document_id</text>
+<text x="1430.00" y="2152.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<rect x="1850" y="300" width="690" height="206" fill="white"/>
+<polyline points="1850,300 2540,300 2540,506 1850,506 1850,300" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2131.25" y="340.50" font-family="Arial, sans-serif" font-size="31" font-weight="700">Клиника</text>
+<text x="2170.50" y="374.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">clinic</text>
+<polyline points="1850,388 2540,388" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="1866.00" y="414.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="1950.00" y="418.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="2470.00" y="418.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="451.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="448.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">name</text>
+<text x="2365.50" y="452.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(150)</text>
+<text x="1866.00" y="485.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="486.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">address</text>
+<text x="2365.50" y="486.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(255)</text>
+<rect x="1850" y="680" width="690" height="478" fill="white"/>
+<polyline points="1850,680 2540,680 2540,1158 1850,1158 1850,680" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2080.25" y="720.50" font-family="Arial, sans-serif" font-size="31" font-weight="700">Бронь / запись</text>
+<text x="2157.00" y="754.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">booking</text>
+<polyline points="1850,768 2540,768" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="1866.00" y="794.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="1950.00" y="798.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="2470.00" y="798.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="828.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">REF</text>
+<text x="1950.00" y="832.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">request_ref</text>
+<text x="2470.00" y="832.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="862.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">FK</text>
+<text x="1950.00" y="866.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">clinic_id</text>
+<text x="2470.00" y="866.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="899.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="900.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">slot_ref</text>
+<text x="2365.50" y="900.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(100)</text>
+<text x="1866.00" y="933.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="934.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">service_ref</text>
+<text x="2377.50" y="934.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(80)</text>
+<text x="1866.00" y="967.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="968.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">visit_at</text>
+<text x="2369.00" y="968.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ</text>
+<text x="1866.00" y="1001.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="1002.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">expires_at</text>
+<text x="2357.00" y="1002.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ?</text>
+<text x="1866.00" y="1035.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="1036.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">external_reserve_id</text>
+<text x="2353.50" y="1036.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(100)?</text>
+<text x="1866.00" y="1069.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="1070.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">external_visit_id</text>
+<text x="2353.50" y="1070.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(100)?</text>
+<text x="1866.00" y="1103.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="1104.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">status</text>
+<text x="2377.50" y="1104.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(24)</text>
+<text x="1866.00" y="1134.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">UQ</text>
+<text x="1950.00" y="1138.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">reservation_key</text>
+<text x="2470.00" y="1138.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<rect x="1850" y="1360" width="690" height="206" fill="white"/>
+<polyline points="1850,1360 2540,1360 2540,1566 1850,1566 1850,1360" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2113.25" y="1401.00" font-family="Arial, sans-serif" font-size="31" font-weight="700">Страховая</text>
+<text x="2161.25" y="1434.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">insurer</text>
+<polyline points="1850,1448 2540,1448" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="1866.00" y="1474.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="1950.00" y="1478.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="2470.00" y="1478.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="1511.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="1508.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">name</text>
+<text x="2365.50" y="1512.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(150)</text>
+<text x="1866.00" y="1542.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">UQ</text>
+<text x="1950.00" y="1546.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">code</text>
+<text x="2377.50" y="1546.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(32)</text>
+<rect x="1850" y="1740" width="690" height="410" fill="white"/>
+<polyline points="1850,1740 2540,1740 2540,2150 1850,2150 1850,1740" fill="none" stroke="black" stroke-width="2.2"/>
+<text x="2024.25" y="1781.00" font-family="Arial, sans-serif" font-size="31" font-weight="700">Согласование оплаты</text>
+<text x="2153.25" y="1814.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">approval</text>
+<polyline points="1850,1828 2540,1828" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="1866.00" y="1854.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">PK</text>
+<text x="1950.00" y="1858.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">id</text>
+<text x="2470.00" y="1858.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="1888.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">REF,UQ</text>
+<text x="1950.00" y="1892.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">booking_ref</text>
+<text x="2470.00" y="1892.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="1922.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">FK</text>
+<text x="1950.00" y="1926.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">insurer_id</text>
+<text x="2470.00" y="1926.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="1959.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="1960.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">status</text>
+<text x="2377.50" y="1960.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(24)</text>
+<text x="1866.00" y="1993.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="1994.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">conditions</text>
+<text x="2456.00" y="1994.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TEXT?</text>
+<text x="1866.00" y="2027.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="2028.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">valid_until</text>
+<text x="2357.00" y="2028.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ?</text>
+<text x="1866.00" y="2061.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="2062.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">external_request_id</text>
+<text x="2353.50" y="2062.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">VARCHAR(100)?</text>
+<text x="1866.00" y="2092.50" font-family="Arial, sans-serif" font-size="17" font-weight="700">UQ</text>
+<text x="1950.00" y="2096.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">operation_key</text>
+<text x="2470.00" y="2096.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">UUID</text>
+<text x="1866.00" y="2129.50" font-family="Arial, sans-serif" font-size="17" font-weight="700"></text>
+<text x="1950.00" y="2130.50" font-family="Arial, sans-serif" font-size="23" font-weight="400">created_at</text>
+<text x="2369.00" y="2130.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">TIMESTAMPTZ</text>
+<text x="60.00" y="78.50" font-family="Arial, sans-serif" font-size="46" font-weight="700">ERD. Запись к врачу по ДМС</text>
+<text x="60.00" y="135.50" font-family="Arial, sans-serif" font-size="28" font-weight="400">Ключевые данные сценария · Три базы данных · 10 сущностей</text>
+<text x="80.00" y="238.50" font-family="Arial, sans-serif" font-size="25" font-weight="700">БД ОСНОВНОГО СЕРВИСА</text>
+<text x="1850.00" y="238.50" font-family="Arial, sans-serif" font-size="25" font-weight="700">БД СЕРВИСА КЛИНИК</text>
+<text x="1850.00" y="1318.50" font-family="Arial, sans-serif" font-size="25" font-weight="700">БД СЕРВИСА СТРАХОВЫХ</text>
+<text x="424.00" y="576.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="420.00" y="771.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="709.00" y="914.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="805.00" y="914.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="709.00" y="401.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="410.00" y="1500.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="834.00" y="1061.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="805.00" y="2061.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="709.00" y="1681.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="805.00" y="2149.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="1214.00" y="1218.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="1210.00" y="1500.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="2224.00" y="547.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="2220.00" y="651.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="2224.00" y="1607.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="2220.00" y="1711.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="1809.00" y="381.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="1550.00" y="790.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="1539.00" y="969.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="1770.00" y="969.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="1604.00" y="916.00" font-family="Arial, sans-serif" font-size="23" font-weight="400">брони заявки</text>
+<text x="2564.00" y="931.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="2562.00" y="1931.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..1</text>
+<text x="1809.00" y="1431.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">1</text>
+<text x="40.00" y="948.00" font-family="Arial, sans-serif" font-size="22" font-weight="400">0..N</text>
+<text x="1590.25" y="1037.00" font-family="Arial, sans-serif" font-size="23" font-weight="400">Текущая бронь:</text>
+<text x="1590.50" y="1066.90" font-family="Arial, sans-serif" font-size="23" font-weight="400">не более одной</text>
+<polyline points="60,2260 2680,2260" fill="none" stroke="black" stroke-width="1.4"/>
+<text x="60.00" y="2310.50" font-family="Arial, sans-serif" font-size="28" font-weight="700">ОБОЗНАЧЕНИЯ И ПРАВИЛА</text>
+<text x="60.00" y="2359.00" font-family="Arial, sans-serif" font-size="26" font-weight="400">PK — первичный ключ; FK — внешний ключ в своей БД; REF — ID из другой БД; UQ — уникальное значение; ? — поле может быть пустым.</text>
+<text x="60.00" y="2409.00" font-family="Arial, sans-serif" font-size="26" font-weight="400">Сплошная линия — FK. Пунктир — связь по ID между сервисами. 1 / 0..1 / 0..N — количество связанных записей.</text>
+<text x="60.00" y="2459.00" font-family="Arial, sans-serif" font-size="26" font-weight="400">Статусы заявки — копии для интерфейса. При переносе создаются новая бронь и новое согласование; история сохраняется.</text>
+<text x="60.00" y="2508.50" font-family="Arial, sans-serif" font-size="26" font-weight="400">Полис и клиника в заявке фиксированы. consent.recipient: clinic / insurer; согласие действует только для этой заявки.</text>
+<text x="60.00" y="2558.50" font-family="Arial, sans-serif" font-size="26" font-weight="400">Файлы лежат в хранилище документов; storage_key — путь к файлу. Врачи, услуги и расписание остаются в системе клиники.</text>
+<text x="60.00" y="2609.00" font-family="Arial, sans-serif" font-size="26" font-weight="400">UUID — идентификатор; VARCHAR / TEXT — текст; DATE — дата; TIMESTAMPTZ — дата и время с часовым поясом.</text>
+<text x="60.00" y="2659.00" font-family="Arial, sans-serif" font-size="26" font-weight="400">Заявка ↔ документ — M:N через request_document; её PK — пара (request_id, document_id), без повторов одной пары.</text>
+<text x="60.00" y="2709.00" font-family="Arial, sans-serif" font-size="26" font-weight="400">У заявки — 0..N броней, из них текущая — 0..1. Каждая бронь принадлежит ровно одной заявке.</text>
+<text x="60.00" y="2759.00" font-family="Arial, sans-serif" font-size="26" font-weight="400">active_booking_ref — ID текущей брони этой заявки; если текущей брони нет, поле пустое.</text>
+</svg>

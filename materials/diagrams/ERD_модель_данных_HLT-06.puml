@@ -1,0 +1,133 @@
+@startuml
+title Модель данных: запись по ДМС
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+hide methods
+
+package "БД основного сервиса" {
+  entity "Пациент\n(patient)" as patient {
+    id : UUID <<PK>>
+    full_name : VARCHAR(150)
+    birth_date : DATE
+    phone : VARCHAR(32)
+  }
+
+  entity "Полис ДМС\n(policy)" as policy {
+    id : UUID <<PK>>
+    patient_id : UUID <<FK>>
+    insurer_ref : UUID <<REF>>
+    number : VARCHAR(80)
+    valid_from : DATE
+    valid_to : DATE
+    verified_at : TIMESTAMPTZ?
+  }
+
+  entity "Заявка\n(request)" as request {
+    id : UUID <<PK>>
+    policy_id : UUID <<FK>>
+    clinic_ref : UUID <<REF>>
+    slot_ref : VARCHAR(100)
+    service_ref : VARCHAR(80)
+    visit_at : TIMESTAMPTZ
+    active_booking_ref : UUID? <<REF,UQ>>
+    booking_status : VARCHAR(24)
+    coverage_status : VARCHAR(24)
+    request_key : UUID <<UQ>>
+    created_at : TIMESTAMPTZ
+  }
+
+  entity "Документ\n(document)" as document {
+    id : UUID <<PK>>
+    patient_id : UUID <<FK>>
+    kind : VARCHAR(32)
+    storage_key : VARCHAR(255)
+    uploaded_at : TIMESTAMPTZ
+  }
+
+  entity "Согласие\n(consent)" as consent {
+    id : UUID <<PK>>
+    request_id : UUID <<FK>>
+    recipient : VARCHAR(10)
+    purpose : VARCHAR(100)
+    given_at : TIMESTAMPTZ
+    revoked_at : TIMESTAMPTZ?
+  }
+
+  entity "Документы заявки\n(request_document)" as request_document {
+    request_id : UUID <<PK,FK>>
+    document_id : UUID <<PK,FK>>
+  }
+
+}
+
+package "БД сервиса клиник" {
+  entity "Клиника\n(clinic)" as clinic {
+    id : UUID <<PK>>
+    name : VARCHAR(150)
+    address : VARCHAR(255)
+  }
+
+  entity "Бронь / запись\n(booking)" as booking {
+    id : UUID <<PK>>
+    request_ref : UUID <<REF>>
+    clinic_id : UUID <<FK>>
+    slot_ref : VARCHAR(100)
+    service_ref : VARCHAR(80)
+    visit_at : TIMESTAMPTZ
+    expires_at : TIMESTAMPTZ?
+    external_reserve_id : VARCHAR(100)?
+    external_visit_id : VARCHAR(100)?
+    status : VARCHAR(24)
+    reservation_key : UUID <<UQ>>
+  }
+
+}
+
+package "БД сервиса страховых" {
+  entity "Страховая\n(insurer)" as insurer {
+    id : UUID <<PK>>
+    name : VARCHAR(150)
+    code : VARCHAR(32) <<UQ>>
+  }
+
+  entity "Согласование оплаты\n(approval)" as approval {
+    id : UUID <<PK>>
+    booking_ref : UUID <<REF,UQ>>
+    insurer_id : UUID <<FK>>
+    status : VARCHAR(24)
+    conditions : TEXT?
+    valid_until : TIMESTAMPTZ?
+    external_request_id : VARCHAR(100)?
+    operation_key : UUID <<UQ>>
+    created_at : TIMESTAMPTZ
+  }
+
+}
+
+patient ||--o{ policy : patient_id
+policy ||--o{ request : policy_id
+patient ||--o{ document : patient_id
+request ||--o{ request_document : request_id
+document ||--o{ request_document : document_id
+request ||--o{ consent : request_id
+clinic ||--o{ booking : clinic_id
+insurer ||--o{ approval : insurer_id
+clinic ||..o{ request : clinic_ref
+request ||..o{ booking : брони заявки (request_ref)
+booking ||..o| approval : booking_ref
+insurer ||..o{ policy : insurer_ref
+
+legend left
+  PK: первичный ключ; FK: внешний ключ внутри одной БД.
+  REF: ссылка по ID на другую БД; UQ: уникальность; ?: NULL допустим.
+  Сплошные связи — FK; пунктирные — логические REF.
+  request_document: единый составной PK (request_id, document_id).
+  Один документ можно прикрепить к нескольким заявкам своего пациента.
+  При переносе создаются новые booking и approval; старая история сохраняется.
+  Согласие относится к одной заявке и получателю clinic / insurer.
+  У заявки — 0..N броней, из них текущая — 0..1. Каждая бронь принадлежит ровно одной заявке.
+  active_booking_ref — ID текущей брони этой заявки; если текущей брони нет, поле пустое.
+endlegend
+@enduml
